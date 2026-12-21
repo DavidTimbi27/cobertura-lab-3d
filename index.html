@@ -1,0 +1,39 @@
+﻿<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio | Cobertura WiFi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#113449;font:16px/1.5 system-ui}main,nav{max-width:1080px;margin:auto;padding:22px}header{background:#102f40;color:white}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav a{color:#a4eee0}a{color:#006965}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.8px;margin:10px 0}small{letter-spacing:2px;font-weight:700;color:#007567}section{background:white;padding:22px;border-radius:16px;margin:20px 0}button,select{background:#edf4f6;color:inherit;padding:10px 14px;font:inherit;border:none;border-radius:8px;cursor:pointer}button.on{background:#105556;color:white}canvas{display:block;width:100%;margin-top:10px;cursor:crosshair}.row b{display:block;font-size:26px}output{font:600 16px monospace}#links{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}p{max-width:85ch}
+</style><header><nav><strong>TELECOM &nbsp; / &nbsp; LAB 08 × 04</strong><a href="escenario.html">Simulación 3D</a></nav></header>
+<main><small>GEMELO DIGITAL &nbsp; / &nbsp; 2,4 GHz</small><h1>Cobertura del laboratorio</h1>
+<a href="escenario.html" style="display:block;padding:16px;background:#105556;color:white;border-radius:12px;margin-bottom:16px;text-decoration:none">Explorar laboratorio 3D &nbsp; ↗ &nbsp; · &nbsp; Horarios y ocupación de 0 a 20 personas</a>
+<div class="row"><span>35 posiciones · 525 lecturas · plano calibrado</span><a href="3.4_Mapas/superficies.csv">Malla de predicción CSV</a></div>
+<section><div class="row"><div><button>RSSI</button> <button>Pérdida</button> <button>Varianza</button></div><label><input type="checkbox" id="dots" checked> Posiciones</label><select id="layout" aria-label="Distribución"><option>Solo señal</option><option>A · Inicial propuesta</option><option>B · Cambio propuesto</option></select></div>
+<canvas width="1000" height="550" aria-label="Mapa en metros. Origen abajo a la izquierda"></canvas>
+<div class="row"><output></output><a id="svg">Figura SVG</a></div><p id="note"></p>AP en (0, 0, 2,8) m. El mobiliario es ilustrativo y no modifica la predicción. Fuera de x = 1–7 e y = 0,4–3,6 m hay extrapolación.</section>
+<small>VALIDACIÓN ESPACIAL · SIETE FRANJAS</small><section class="row" id="metrics"></section>
+<p>Resultados sobre coordenadas calibradas. El efecto del horario y de las personas es simulado.</p></main>
+<script src="datos.js"></script><script>
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),buttons=[...document.querySelectorAll('button')],s=data.stats
+let j=0
+const fmt=x=>x.toFixed(2).replace('.',','),unit=['dBm','dB','dB²']
+function read(x,y){document.querySelector('output').textContent='('+fmt(x/10)+' ; '+fmt(y/10)+') m  ·  '+fmt(data.maps[j][81*y+x])+' '+unit[j]}
+function draw(){
+buttons.forEach((b,i)=>b.className=i===j?'on':'')
+const v=data.maps[j],lo=Math.min(...v),hi=Math.max(...v)
+ctx.clearRect(0,0,1000,550)
+function tile(t,x,y,w,h){ctx.fillStyle='hsl('+(232-192*t)+',70%,47%)';ctx.fillRect(x,y,w,h)}
+v.forEach((a,i)=>tile((a-lo)/(hi-lo),55.5+i%81*11,454.5-Math.floor(i/81)*11,11,11))
+for(let i=0;i<=100;i++)tile(i/100,61+8.7*i,506,9,12)
+ctx.font='17px system-ui';ctx.textAlign='center';ctx.fillStyle='#14344a'
+for(let i=0;i<=8;i++)ctx.fillText(i+' m',61+i*110,490)
+for(let i=0;i<=4;i++){ctx.fillText(i+' m',27,465-i*110);ctx.fillText(fmt(lo+i*(hi-lo)/4)+' '+unit[j],66+i*217,542)}
+ctx.strokeStyle='white';ctx.lineWidth=2;ctx.fillStyle='#123344'
+if(dots.checked)for(let [x,y] of data.points){ctx.beginPath();ctx.arc(61+x*110,460-y*110,5,0,7);ctx.fill();ctx.stroke()}
+if(layout.selectedIndex)for(let [x,y,w,h] of [[1,.5,2,.8],[5,2.7,2,.8],[layout.selectedIndex===1?1:4,1.7,.6,.6]])ctx.strokeRect(61+x*110,460-y*110,w*110,-h*110)
+ctx.fillStyle='white';ctx.fillText('AP',78,451)
+note.textContent=['RSSI híbrido a 1 m de altura. Mueve el cursor o toca el mapa para consultar un punto.','Pérdida aparente con potencia supuesta de 15 dBm y ganancias nulas.','Varianza de las repeticiones suavizada en planta. No cuantifica el error predictivo.'][j]
+svg.href='3.4_Mapas/'+['RSSI','Perdida','Varianza'][j]+'.svg';read(40,20)}
+c.onpointermove=c.onclick=e=>{let x=Math.round((1000*e.offsetX/c.clientWidth-61)/11),y=Math.round((460-550*e.offsetY/c.clientHeight)/11);if(x>=0&&x<=80&&y>=0&&y<=40)read(x,y)}
+buttons.forEach((b,i)=>b.onclick=()=>{j=i;draw()});dots.onchange=layout.onchange=draw;draw()
+metrics.innerHTML=[['Exponente n',s.n],['RMSE base · dB',s.base.RMSE],['RMSE híbrido · dB',s.hibrido.RMSE],['R² híbrido',s.hibrido.R2]].map(([k,v])=>'<div>'+k+'<b>'+fmt(v)+'</b></div>').join('')
+
+</script></html>
+
