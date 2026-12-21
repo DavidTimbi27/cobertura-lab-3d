@@ -1,0 +1,950 @@
+{
+  "sesion": "estaciones_20261201_205150",
+  "unidades": "m",
+  "marco": "camara por vista",
+  "depth": {
+    "min_mm": 500,
+    "max_mm": 4000,
+    "invalid_mm": [
+      0
+    ],
+    "temporal_reject_mm": 60,
+    "spatial_median_mm": 40,
+    "edge_gradient_mm": 100
+  },
+  "voxel_m": 0.045,
+  "estadistico": {
+    "vecinos": 20,
+    "desviaciones": 2.5
+  },
+  "radio": {
+    "puntos": 5,
+    "radio_m": 0.135
+  },
+  "vistas": [
+    {
+      "estacion": "estacion_00",
+      "vista": "vista_0000",
+      "captura": {
+        "index": 0,
+        "rgb": "rgb_0000.png",
+        "depth": "depth_0000.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:52:01.159091+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": -15,
+          "tilt_actual_deg": -16,
+          "tilt_deg": -16,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 0,
+        "yaw_nominal_deg": 0.0,
+        "tilt_requested_deg": -15,
+        "tilt_actual_deg": -16,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0000.npy",
+        "color_valid": "color_valid_0000.npy"
+      },
+      "puntos_crudos": 286595,
+      "puntos_filtrados": 8262
+    },
+    {
+      "estacion": "estacion_00",
+      "vista": "vista_0001",
+      "captura": {
+        "index": 1,
+        "rgb": "rgb_0001.png",
+        "depth": "depth_0001.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:52:06.382900+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 0,
+          "tilt_actual_deg": -1,
+          "tilt_deg": -1,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 0,
+        "yaw_nominal_deg": 0.0,
+        "tilt_requested_deg": 0,
+        "tilt_actual_deg": -1,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0001.npy",
+        "color_valid": "color_valid_0001.npy"
+      },
+      "puntos_crudos": 284521,
+      "puntos_filtrados": 9511
+    },
+    {
+      "estacion": "estacion_00",
+      "vista": "vista_0002",
+      "captura": {
+        "index": 2,
+        "rgb": "rgb_0002.png",
+        "depth": "depth_0002.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:52:11.510388+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 15,
+          "tilt_actual_deg": 14,
+          "tilt_deg": 14,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 0,
+        "yaw_nominal_deg": 0.0,
+        "tilt_requested_deg": 15,
+        "tilt_actual_deg": 14,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0002.npy",
+        "color_valid": "color_valid_0002.npy"
+      },
+      "puntos_crudos": 289581,
+      "puntos_filtrados": 8199
+    },
+    {
+      "estacion": "estacion_01",
+      "vista": "vista_0003",
+      "captura": {
+        "index": 3,
+        "rgb": "rgb_0003.png",
+        "depth": "depth_0003.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:52:43.301646+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": -15,
+          "tilt_actual_deg": -15,
+          "tilt_deg": -15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 1,
+        "yaw_nominal_deg": 15.0,
+        "tilt_requested_deg": -15,
+        "tilt_actual_deg": -15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0003.npy",
+        "color_valid": "color_valid_0003.npy"
+      },
+      "puntos_crudos": 287211,
+      "puntos_filtrados": 7746
+    },
+    {
+      "estacion": "estacion_01",
+      "vista": "vista_0004",
+      "captura": {
+        "index": 4,
+        "rgb": "rgb_0004.png",
+        "depth": "depth_0004.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:52:48.525088+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 0,
+          "tilt_actual_deg": 0,
+          "tilt_deg": 0,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 1,
+        "yaw_nominal_deg": 15.0,
+        "tilt_requested_deg": 0,
+        "tilt_actual_deg": 0,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0004.npy",
+        "color_valid": "color_valid_0004.npy"
+      },
+      "puntos_crudos": 290330,
+      "puntos_filtrados": 8488
+    },
+    {
+      "estacion": "estacion_01",
+      "vista": "vista_0005",
+      "captura": {
+        "index": 5,
+        "rgb": "rgb_0005.png",
+        "depth": "depth_0005.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:52:53.553686+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 15,
+          "tilt_actual_deg": 15,
+          "tilt_deg": 15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 1,
+        "yaw_nominal_deg": 15.0,
+        "tilt_requested_deg": 15,
+        "tilt_actual_deg": 15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0005.npy",
+        "color_valid": "color_valid_0005.npy"
+      },
+      "puntos_crudos": 293057,
+      "puntos_filtrados": 7222
+    },
+    {
+      "estacion": "estacion_02",
+      "vista": "vista_0006",
+      "captura": {
+        "index": 6,
+        "rgb": "rgb_0006.png",
+        "depth": "depth_0006.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:53:18.489423+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": -15,
+          "tilt_actual_deg": -15,
+          "tilt_deg": -15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 2,
+        "yaw_nominal_deg": 30.0,
+        "tilt_requested_deg": -15,
+        "tilt_actual_deg": -15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0006.npy",
+        "color_valid": "color_valid_0006.npy"
+      },
+      "puntos_crudos": 293031,
+      "puntos_filtrados": 6890
+    },
+    {
+      "estacion": "estacion_02",
+      "vista": "vista_0007",
+      "captura": {
+        "index": 7,
+        "rgb": "rgb_0007.png",
+        "depth": "depth_0007.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:53:23.755641+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 0,
+          "tilt_actual_deg": -1,
+          "tilt_deg": -1,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 2,
+        "yaw_nominal_deg": 30.0,
+        "tilt_requested_deg": 0,
+        "tilt_actual_deg": -1,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0007.npy",
+        "color_valid": "color_valid_0007.npy"
+      },
+      "puntos_crudos": 296084,
+      "puntos_filtrados": 7255
+    },
+    {
+      "estacion": "estacion_02",
+      "vista": "vista_0008",
+      "captura": {
+        "index": 8,
+        "rgb": "rgb_0008.png",
+        "depth": "depth_0008.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:53:28.782295+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 15,
+          "tilt_actual_deg": 15,
+          "tilt_deg": 15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 2,
+        "yaw_nominal_deg": 30.0,
+        "tilt_requested_deg": 15,
+        "tilt_actual_deg": 15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0008.npy",
+        "color_valid": "color_valid_0008.npy"
+      },
+      "puntos_crudos": 299589,
+      "puntos_filtrados": 5930
+    },
+    {
+      "estacion": "estacion_03",
+      "vista": "vista_0009",
+      "captura": {
+        "index": 9,
+        "rgb": "rgb_0009.png",
+        "depth": "depth_0009.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:53:48.021181+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": -15,
+          "tilt_actual_deg": -15,
+          "tilt_deg": -15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 3,
+        "yaw_nominal_deg": 45.0,
+        "tilt_requested_deg": -15,
+        "tilt_actual_deg": -15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0009.npy",
+        "color_valid": "color_valid_0009.npy"
+      },
+      "puntos_crudos": 295364,
+      "puntos_filtrados": 5549
+    },
+    {
+      "estacion": "estacion_03",
+      "vista": "vista_0010",
+      "captura": {
+        "index": 10,
+        "rgb": "rgb_0010.png",
+        "depth": "depth_0010.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:53:53.286475+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 0,
+          "tilt_actual_deg": 0,
+          "tilt_deg": 0,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 3,
+        "yaw_nominal_deg": 45.0,
+        "tilt_requested_deg": 0,
+        "tilt_actual_deg": 0,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0010.npy",
+        "color_valid": "color_valid_0010.npy"
+      },
+      "puntos_crudos": 296157,
+      "puntos_filtrados": 5484
+    },
+    {
+      "estacion": "estacion_03",
+      "vista": "vista_0011",
+      "captura": {
+        "index": 11,
+        "rgb": "rgb_0011.png",
+        "depth": "depth_0011.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:53:58.306056+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 15,
+          "tilt_actual_deg": 15,
+          "tilt_deg": 15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 3,
+        "yaw_nominal_deg": 45.0,
+        "tilt_requested_deg": 15,
+        "tilt_actual_deg": 15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0011.npy",
+        "color_valid": "color_valid_0011.npy"
+      },
+      "puntos_crudos": 299396,
+      "puntos_filtrados": 5003
+    },
+    {
+      "estacion": "estacion_04",
+      "vista": "vista_0012",
+      "captura": {
+        "index": 12,
+        "rgb": "rgb_0012.png",
+        "depth": "depth_0012.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:54:21.014570+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": -15,
+          "tilt_actual_deg": -16,
+          "tilt_deg": -16,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 4,
+        "yaw_nominal_deg": 60.0,
+        "tilt_requested_deg": -15,
+        "tilt_actual_deg": -16,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0012.npy",
+        "color_valid": "color_valid_0012.npy"
+      },
+      "puntos_crudos": 293491,
+      "puntos_filtrados": 4114
+    },
+    {
+      "estacion": "estacion_04",
+      "vista": "vista_0013",
+      "captura": {
+        "index": 13,
+        "rgb": "rgb_0013.png",
+        "depth": "depth_0013.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:54:26.140748+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 0,
+          "tilt_actual_deg": 0,
+          "tilt_deg": 0,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 4,
+        "yaw_nominal_deg": 60.0,
+        "tilt_requested_deg": 0,
+        "tilt_actual_deg": 0,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0013.npy",
+        "color_valid": "color_valid_0013.npy"
+      },
+      "puntos_crudos": 297205,
+      "puntos_filtrados": 4103
+    },
+    {
+      "estacion": "estacion_04",
+      "vista": "vista_0014",
+      "captura": {
+        "index": 14,
+        "rgb": "rgb_0014.png",
+        "depth": "depth_0014.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:54:48.013011+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 15,
+          "tilt_actual_deg": 16,
+          "tilt_deg": 16,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 4,
+        "yaw_nominal_deg": 60.0,
+        "tilt_requested_deg": 15,
+        "tilt_actual_deg": 16,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0014.npy",
+        "color_valid": "color_valid_0014.npy"
+      },
+      "puntos_crudos": 299339,
+      "puntos_filtrados": 4033
+    },
+    {
+      "estacion": "estacion_05",
+      "vista": "vista_0015",
+      "captura": {
+        "index": 15,
+        "rgb": "rgb_0015.png",
+        "depth": "depth_0015.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:55:08.755106+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": -15,
+          "tilt_actual_deg": -16,
+          "tilt_deg": -16,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 5,
+        "yaw_nominal_deg": 75.0,
+        "tilt_requested_deg": -15,
+        "tilt_actual_deg": -16,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0015.npy",
+        "color_valid": "color_valid_0015.npy"
+      },
+      "puntos_crudos": 296789,
+      "puntos_filtrados": 2606
+    },
+    {
+      "estacion": "estacion_05",
+      "vista": "vista_0016",
+      "captura": {
+        "index": 16,
+        "rgb": "rgb_0016.png",
+        "depth": "depth_0016.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:55:13.885318+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 0,
+          "tilt_actual_deg": 0,
+          "tilt_deg": 0,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 5,
+        "yaw_nominal_deg": 75.0,
+        "tilt_requested_deg": 0,
+        "tilt_actual_deg": 0,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0016.npy",
+        "color_valid": "color_valid_0016.npy"
+      },
+      "puntos_crudos": 300309,
+      "puntos_filtrados": 2636
+    },
+    {
+      "estacion": "estacion_05",
+      "vista": "vista_0017",
+      "captura": {
+        "index": 17,
+        "rgb": "rgb_0017.png",
+        "depth": "depth_0017.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:55:18.776844+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 15,
+          "tilt_actual_deg": 15,
+          "tilt_deg": 15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 5,
+        "yaw_nominal_deg": 75.0,
+        "tilt_requested_deg": 15,
+        "tilt_actual_deg": 15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0017.npy",
+        "color_valid": "color_valid_0017.npy"
+      },
+      "puntos_crudos": 300613,
+      "puntos_filtrados": 2863
+    },
+    {
+      "estacion": "estacion_06",
+      "vista": "vista_0018",
+      "captura": {
+        "index": 18,
+        "rgb": "rgb_0018.png",
+        "depth": "depth_0018.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:55:40.412284+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": -15,
+          "tilt_actual_deg": -15,
+          "tilt_deg": -15,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 6,
+        "yaw_nominal_deg": 90.0,
+        "tilt_requested_deg": -15,
+        "tilt_actual_deg": -15,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0018.npy",
+        "color_valid": "color_valid_0018.npy"
+      },
+      "puntos_crudos": 300465,
+      "puntos_filtrados": 1648
+    },
+    {
+      "estacion": "estacion_06",
+      "vista": "vista_0019",
+      "captura": {
+        "index": 19,
+        "rgb": "rgb_0019.png",
+        "depth": "depth_0019.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:55:45.541004+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 0,
+          "tilt_actual_deg": 0,
+          "tilt_deg": 0,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 6,
+        "yaw_nominal_deg": 90.0,
+        "tilt_requested_deg": 0,
+        "tilt_actual_deg": 0,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0019.npy",
+        "color_valid": "color_valid_0019.npy"
+      },
+      "puntos_crudos": 299908,
+      "puntos_filtrados": 1585
+    },
+    {
+      "estacion": "estacion_06",
+      "vista": "vista_0020",
+      "captura": {
+        "index": 20,
+        "rgb": "rgb_0020.png",
+        "depth": "depth_0020.npy",
+        "averaged_frames": 5,
+        "timestamp": "2026-12-02T01:55:50.465345+00:00",
+        "sensor": "kinect_v1_sdk_1_8",
+        "intrinsic": {
+          "width": 640,
+          "height": 480,
+          "fx": 571.2653229109783,
+          "fy": 571.2653013519174,
+          "cx": 319.9999948305382,
+          "cy": 239.99998701471043
+        },
+        "calibration": {
+          "registration": "Kinect SDK 1.8 CoordinateMapper",
+          "xyz": "MapDepthFrameToSkeletonFrame",
+          "tilt_requested_deg": 15,
+          "tilt_actual_deg": 14,
+          "tilt_deg": 14,
+          "depth_filter": {
+            "spatial_median_mm": 40,
+            "edge_gradient_mm": 100
+          },
+          "depth_intrinsic_source": "sdk_xyz_fit",
+          "depth_intrinsic_verified": false
+        },
+        "depth_unit": "mm",
+        "alignment": "depth_grid",
+        "station_index": 6,
+        "yaw_nominal_deg": 90.0,
+        "tilt_requested_deg": 15,
+        "tilt_actual_deg": 14,
+        "closure_station": false,
+        "xyz_m": "xyz_m_0020.npy",
+        "color_valid": "color_valid_0020.npy"
+      },
+      "puntos_crudos": 301902,
+      "puntos_filtrados": 1974
+    }
+  ]
+}

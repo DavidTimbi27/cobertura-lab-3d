@@ -1,0 +1,4 @@
+*.pcd binary
+*.ply binary
+*.pkl binary
+*.csv -text
