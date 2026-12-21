@@ -119,15 +119,18 @@ write(V/'metricas.json',json.dumps(stats,indent=2))
 print(stats)
 xx,yy=np.meshgrid(np.linspace(0,8,81),np.linspace(0,4,41))
 g=features(np.c_[xx.ravel(),yy.ravel(),np.ones(xx.size)])
-r=predict(loaded,g)[:,1]
+# Conserva la corrección residual del recinto y cambia la distancia del enlace.
+ap_simulado = [4.0, 2.0, 2.8]
+distancia_simulada = np.linalg.norm(g[:, :3] - ap_simulado, axis=1)
+r = predict(loaded, g)[:, 1] - 10 * loaded['n'] * np.log10(distancia_simulada / g[:, 3])
 weights=kernel(g[:,:2],X[:,:2],.8)
 maps=[r,15-r,weights@var/weights.sum(1)]
 table(H/'superficies.csv','x_m y_m z_m rssi_dbm perdida_db var_db2',np.column_stack([g[:,:3],*maps]))
-write(root/'datos.js','const data='+json.dumps(dict(maps=[v.round(4).tolist() for v in maps],points=points,stats=stats)))
+write(root/'datos.js','const data='+json.dumps(dict(ap=ap_simulado,maps=[v.round(4).tolist() for v in maps],points=points,stats=stats)))
 for j,(title,v) in enumerate(zip(['RSSI (dBm)','Pérdida aparente (dB)','Varianza local (dB²)'],maps)):
     s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 570" font-family="Arial" fill="#14344a"><rect width="100%" height="100%" fill="white"/>'
     def label(x,y,t):return f'<text x="{x}" y="{y}">{t}</text>'
-    s+=label(60,28,title+' · z = 1 m · AP (0, 0, 2.8) m · Ptx supuesta 15 dBm · paso 0.1 m')
+    s+=label(60,28,title+' · z = 1 m · AP simulado ('+', '.join(f'{coord:g}' for coord in ap_simulado)+') m · Ptx supuesta 15 dBm · paso 0.1 m')
     def color(t):return f'hsl({232-192*t:.1f},70%,47%)'
     for x,y,t in zip(*g[:,:2].T,(v-v.min())/np.ptp(v)):
         s+=f'<rect x="{55+100*x:.0f}" y="{445-100*y:.0f}" width="10.1" height="10.1" fill="{color(t)}"/>'

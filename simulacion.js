@@ -3,13 +3,15 @@ const $=id=>document.getElementById(id),T=THREE,host=$('scene')
 const hours=['07:00','09:00','12:00','15:00','18:00','21:00'],extra=[0,1,2,3,1.5,.5]
 let hour=3,n=20,timer=null
 const spots=[[2,1.72],[5.8,2.19],[4,3.3],[6.8,.8],[3.6,.65],[1,2.85],[4.7,1.6],[7.55,2.8],[2.95,2.63],[.55,.88],[6.75,2.17],[3.87,1.85],[1.05,1.75],[5.67,.68],[2.05,3.32],[7.55,1.5],[2.93,1.76],[4.64,.54],[.5,3.55],[4.7,2.58]].map(([x,y],i)=>[x,y,1.6+.05*(i%6)])
+const [apX,apY,apZ]=data.ap
 const fields=[data.maps[0]],mean=a=>a.reduce((x,y)=>x+y,0)/a.length,fmt=x=>x.toFixed(2).replace('.',',')
 for(const [a,b,h] of spots){
  const prev=fields.at(-1)
  fields.push(prev.map((v,i)=>{
- const x=i%81/10,y=Math.floor(i/81)/10,t=(a*x+b*y)/(x*x+y*y||1)
- const d2=(a-t*x)**2+(b-t*y)**2
- const shadow=t>0&&t<=1?3*Math.exp(-d2/(2*.26**2))*Math.max(0,Math.min(1,(h+.12-(2.8-1.8*t))/.24)):0
+ const dx=i%81/10-apX,dy=Math.floor(i/81)/10-apY
+ const t=((a-apX)*dx+(b-apY)*dy)/(dx*dx+dy*dy||1)
+ const d2=(a-apX-t*dx)**2+(b-apY-t*dy)**2
+ const shadow=t>0&&t<=1?3*Math.exp(-d2/(2*.26**2))*Math.max(0,Math.min(1,(h+.12-(apZ+(1-apZ)*t))/.24)):0
  return Math.max(fields[0][i]-18,v-.2-shadow)
  }))
 }
@@ -56,10 +58,10 @@ for(const [x,y,dir] of [[2,.9,1],[6,3.1,-1]]){
  box(0x5bd5d5,x+dx,y+.04*dir,1.12,.61,.02,.34)
  box(0x23384d,x+dx,y+.25*dir,.775,.45,.16,.04)
  }}
-box(0xffffff,0,0,2.8,.34,.25,.12)
+box(0xffffff,apX,apY,apZ,.34,.25,.12)
 for(const r of [.25,.42,.6]){
  const ring=new T.Mesh(new T.TorusGeometry(r,.015,6,48),new T.MeshBasicMaterial({color:0xffe782}))
- ring.rotation.x=Math.PI/2;ring.position.set(0,2.86,0);world.add(ring)
+ ring.rotation.x=Math.PI/2;ring.position.set(apX,apZ+.06,-apY);world.add(ring)
 }
 const persons=spots.map(([x,y,h],i)=>{
  const g=new T.Group();world.add(g);g.position.set(x,0,-y);g.scale.setScalar(h/1.75);g.rotation.y=(y<2?0:Math.PI)+.35*Math.sin(i*4)
@@ -91,7 +93,7 @@ function view(){
  cam.position.set(4+18*Math.sin(angle)*Math.cos(elev),1+18*Math.sin(elev),-2+18*Math.cos(angle)*Math.cos(elev))
  cam.lookAt(4,1,-2);back.visible=Math.cos(angle)>0;side.visible=Math.sin(angle)>0
  renderer.render(world,cam)
- const point=new T.Vector3(0,2.94,0).project(cam)
+ const point=new T.Vector3(apX,apZ+.14,-apY).project(cam)
  $('ap').style.left=(1+point.x)*50+'%';$('ap').style.top=(1-point.y)*50+'%'
 }
 function reset(){angle=.42;elev=.66;zoom=1;view()}

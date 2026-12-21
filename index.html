@@ -7,8 +7,8 @@
 <div class="row"><span>35 posiciones · 525 lecturas · plano calibrado</span><a href="3.4_Mapas/superficies.csv">Malla de predicción CSV</a></div>
 <section><div class="row"><div><button>RSSI</button> <button>Pérdida</button> <button>Varianza</button></div><label><input type="checkbox" id="dots" checked> Posiciones</label><select id="layout" aria-label="Distribución"><option>Solo señal</option><option>A · Inicial propuesta</option><option>B · Cambio propuesto</option></select></div>
 <canvas width="1000" height="550" aria-label="Mapa en metros. Origen abajo a la izquierda"></canvas>
-<div class="row"><output></output><a id="svg">Figura SVG</a></div><p id="note"></p>AP en (0, 0, 2,8) m. El mobiliario es ilustrativo y no modifica la predicción. Fuera de x = 1–7 e y = 0,4–3,6 m hay extrapolación.</section>
-<small>VALIDACIÓN ESPACIAL · SIETE FRANJAS</small><section class="row" id="metrics"></section>
+<div class="row"><output></output><a id="svg">Figura SVG</a></div><p id="note"></p>AP simulado en el centro, a 2,8 m de altura. El ajuste y la varianza proceden de la campaña con el AP en la esquina. El mobiliario es ilustrativo y no modifica la predicción. Fuera de x = 1–7 e y = 0,4–3,6 m hay extrapolación.</section>
+<small>VALIDACIÓN DEL MODELO ORIGINAL · SIETE FRANJAS</small><section class="row" id="metrics"></section>
 <p>Resultados sobre coordenadas calibradas. El efecto del horario y de las personas es simulado.</p><h2>Documentaci?n y anexos</h2><section id="links"><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/1.2_Filtro">1.2 ? Filtro</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/1.3_Malla">1.3 ? Malla</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/1.4_Control">1.4 ? Control</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/2.1_LogDistance">2.1 ? LogDistance</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/2.2_ESP32">2.2 ? ESP32</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/2.3_Matriz">2.3 ? Matriz</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/3.1_Modelo">3.1 ? Modelo</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/3.2_Validacion">3.2 ? Validacion</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/3.3_Pipeline">3.3 ? Pipeline</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/3.4_Mapas">3.4 ? Mapas</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/4.1_Protocolo">4.1 ? Protocolo</a><a href="https://github.com/DavidTimbi27/cobertura-lab-3d/tree/main/4.3_Escenario">4.3 ? Escenario</a></section></main>
 <script src="datos.js"></script><script>
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),buttons=[...document.querySelectorAll('button')],s=data.stats
@@ -28,7 +28,7 @@ for(let i=0;i<=4;i++){ctx.fillText(i+' m',27,465-i*110);ctx.fillText(fmt(lo+i*(h
 ctx.strokeStyle='white';ctx.lineWidth=2;ctx.fillStyle='#123344'
 if(dots.checked)for(let [x,y] of data.points){ctx.beginPath();ctx.arc(61+x*110,460-y*110,5,0,7);ctx.fill();ctx.stroke()}
 if(layout.selectedIndex)for(let [x,y,w,h] of [[1,.5,2,.8],[5,2.7,2,.8],[layout.selectedIndex===1?1:4,1.7,.6,.6]])ctx.strokeRect(61+x*110,460-y*110,w*110,-h*110)
-ctx.fillStyle='white';ctx.fillText('AP',78,451)
+ctx.fillStyle='white';ctx.fillText('AP',61+data.ap[0]*110,460-data.ap[1]*110-8)
 note.textContent=['RSSI híbrido a 1 m de altura. Mueve el cursor o toca el mapa para consultar un punto.','Pérdida aparente con potencia supuesta de 15 dBm y ganancias nulas.','Varianza de las repeticiones suavizada en planta. No cuantifica el error predictivo.'][j]
 svg.href='3.4_Mapas/'+['RSSI','Perdida','Varianza'][j]+'.svg';read(40,20)}
 c.onpointermove=c.onclick=e=>{let x=Math.round((1000*e.offsetX/c.clientWidth-61)/11),y=Math.round((460-550*e.offsetY/c.clientHeight)/11);if(x>=0&&x<=80&&y>=0&&y<=40)read(x,y)}
